@@ -9,7 +9,9 @@ class_name = "RoomDO"
 
 [[migrations]]
 tag = "v1"
-new_classes = ["RoomDO"]
+# SQLite-backed is the only kind the Workers free plan can create. RoomDO never touches the
+# storage API, so nothing is ever written — room state is still RAM only.
+new_sqlite_classes = ["RoomDO"]
 
 # TURN (optional). Without these, /ice serves STUN only — a direct-only mesh. To enable
 # Cloudflare Realtime TURN for restrictive networks, create a TURN key in the Cloudflare
