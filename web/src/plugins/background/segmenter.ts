@@ -9,6 +9,10 @@ import type { ImageSegmenter } from '@mediapipe/tasks-vision'
  * are pulled by a **dynamic import** only when a user first turns an effect on — so a call
  * with no effects never downloads the ~11 MB WASM.
  *
+ * `@mediapipe/tasks-vision` is pinned to exactly 0.10.35 on purpose: from 1.x the package
+ * reports usage metrics to Google, which Samvad's no-telemetry rule forbids. The vendored
+ * runtime must also match the package version. `mediapipeVendor.test.ts` enforces both.
+ *
  * The segmenter is a cached singleton, reused across enable/disable toggles.
  */
 
