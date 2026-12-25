@@ -29,7 +29,7 @@ export class MlsSession {
      * Admit a member from their published key package. Returns the commit (broadcast to the
      * room) and the welcome (send to the new member only). The local state advances at once.
      */
-    addMember(key_package: Uint8Array): AddResult;
+    addMember(key_package: Uint8Array | number[]): AddResult;
     /**
      * Found a new group (you become its only member and first host).
      */
@@ -46,7 +46,7 @@ export class MlsSession {
     /**
      * Join a group from a welcome message.
      */
-    join(welcome: Uint8Array): void;
+    join(welcome: Uint8Array | number[]): void;
     /**
      * A fresh key package to publish so others can add you to their group. Private key
      * material is kept in this session's provider until a welcome consumes it.
@@ -64,7 +64,7 @@ export class MlsSession {
     /**
      * Apply a commit received from another member (advancing to their epoch).
      */
-    process(message: Uint8Array): void;
+    process(message: Uint8Array | number[]): void;
     /**
      * Remove the member at `leaf_index`. Returns the commit to broadcast; local state
      * advances at once. (Map an identity to its index via `members`.)
@@ -91,10 +91,15 @@ export interface InitOutput {
     readonly mlssession_process: (a: number, b: number, c: number, d: number) => void;
     readonly mlssession_removeMember: (a: number, b: number, c: number) => void;
     readonly __wbindgen_export: (a: number) => void;
+    readonly __wbindgen_export2: () => number;
+    readonly __wbindgen_externrefs: WebAssembly.Table;
     readonly __wbindgen_add_to_stack_pointer: (a: number) => number;
-    readonly __wbindgen_export2: (a: number, b: number, c: number) => void;
-    readonly __wbindgen_export3: (a: number, b: number) => number;
-    readonly __wbindgen_export4: (a: number, b: number, c: number, d: number) => number;
+    readonly __wbindgen_export3: (a: number, b: number, c: number) => void;
+    readonly __wbindgen_export4: (a: number, b: number) => number;
+    readonly __wbindgen_export5: (a: number) => void;
+    readonly __wbindgen_export6: (a: number, b: number) => void;
+    readonly __wbindgen_export7: (a: number, b: number, c: number, d: number) => number;
+    readonly __wbindgen_start: () => void;
 }
 
 export type SyncInitInput = BufferSource | WebAssembly.Module;

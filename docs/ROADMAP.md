@@ -153,7 +153,7 @@ Phase 1 — that unchanged UI is the proof the abstraction was correct.
 ## Phase 4 — End-to-end encryption over the SFU
 
 - ✅ **MLS (RFC 9420) via OpenMLS, Rust → WASM** (`crypto/mls/`): a thin wrapper around
-  audited OpenMLS 0.8 (MIT), compiled to `wasm32` — full group API (create / add → commit
+  audited OpenMLS 0.10 (MIT), compiled to `wasm32` — full group API (create / add → commit
   + welcome / join / process / remove / export epoch secret). Forward secrecy + post-
   compromise security + cryptographic membership. Built module vendored to
   `web/src/core/crypto/mls/`; loads on demand. Samvad writes no crypto of its own

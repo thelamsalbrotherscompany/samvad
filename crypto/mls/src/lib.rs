@@ -218,6 +218,7 @@ impl MlsSession {
         let group = self.group.as_ref().ok_or_else(|| JsError::new("no group"))?;
         group
             .export_secret(self.provider.crypto(), EXPORTER_LABEL, &[], 32)
+            .map(|secret| secret.as_slice().to_vec())
             .map_err(js_err)
     }
 }
