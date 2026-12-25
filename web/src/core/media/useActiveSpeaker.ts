@@ -51,7 +51,8 @@ export function useActiveSpeaker(
     } catch {
       return
     }
-    void ctx.resume()
+    // Closing the context while this is still pending rejects it; that's just teardown.
+    void ctx.resume().catch(() => {})
 
     const nodes = withAudio.map((s) => {
       const src = ctx.createMediaStreamSource(s.stream as MediaStream)

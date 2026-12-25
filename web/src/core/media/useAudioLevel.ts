@@ -26,7 +26,8 @@ export function useAudioLevel(stream: MediaStream | null, active: boolean): numb
       return
     }
     // Autoplay policy can start the context suspended; resume is a no-op otherwise.
-    void ctx.resume()
+    // Closing the context while this is still pending rejects it; that's just teardown.
+    void ctx.resume().catch(() => {})
 
     const source = ctx.createMediaStreamSource(stream)
     const analyser = ctx.createAnalyser()
